@@ -10,7 +10,6 @@ export type DeckPosition = {
 export type Direction = "up" | "down" | "left" | "right";
 
 
-// TODO: remove this export
 function getAndMoveSuit(deck: Deck, position: DeckPosition, delta: number) {
     if (delta == 0) return;
 

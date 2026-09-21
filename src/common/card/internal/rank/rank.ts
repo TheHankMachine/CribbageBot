@@ -15,6 +15,10 @@ export namespace Rank {
         return Definitions.ranks;
     }
 
+    export function standard(): Rank[] {
+        return Definitions.standardRanks;
+    }
+
     export function special(): Rank[] {
         return Definitions.specialRanks;
     }

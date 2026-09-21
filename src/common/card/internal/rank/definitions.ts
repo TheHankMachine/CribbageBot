@@ -20,7 +20,8 @@ export type RankDefinition = {
 
 export namespace Definitions {
     export const ranks: Card.Rank[] = [];
-    export const specialRanks: Card.Rank[] = []
+    export const standardRanks: Card.Rank[] = [];
+    export const specialRanks: Card.Rank[] = [];
     export const values: Record<Card.Rank, number> = {};
     export const faces: Record<Card.Rank, string[]> = {};
 
@@ -36,6 +37,8 @@ export function registerRank(definition: RankDefinition) {
     Definitions.faces[definition.rank] = definition.face;
 
     if (definition.special) Definitions.specialRanks.push(definition.rank);
+    else Definitions.standardRanks.push(definition.rank);
+
     if (definition.preScoringCallback) Definitions.preScoringCallbacks.push(definition.preScoringCallback);
     if (definition.scoreCallback) Definitions.scoreCallbacks[definition.rank] = definition.scoreCallback;
 }

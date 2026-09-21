@@ -12,7 +12,7 @@ const RENICK_COST = 10;
 
 registerSlashCommand(
     new SlashCommandBuilder().setName("nick")
-        .setDescription(`changes a target's nickname. costs ${Consants.CURRENCY_NAME}`)
+        .setDescription(`changes a target's nickname. costs ${RENICK_COST} ${Consants.CURRENCY_NAME}`)
         .addMentionableOption(option => option.setName('target')
             .setDescription('the user you want to target')
             .setRequired(true),

@@ -75,7 +75,7 @@ export function getLargeHandDisplay(hand: Card[], cut: Card[] = [], fullPip: boo
 }
 
 
-export function renameMeLaterTransmutationDisplay(left: Card, right: Card, arrow: "->" | "<-" | "<->" = "->") {
+export function renameMeLaterTransmutationDisplay(left: Card, right: Card, arrow: "->" | "<-" | "<->" = "->"): string {
     const leftDisplay = getLargeHandDisplay([left]).split("\n");
     const rightDisplay = getLargeHandDisplay([right]).split("\n");
 

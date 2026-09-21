@@ -7,14 +7,4 @@ The code is only ever meant to be used on a small sever with friends and was not
 If any of my code is dogshit, it's totally for this reason and totatlly not because I suck at writing code.
 
 # TODO:
- - Refactor bad code
- - Deploy on server
- - Move constants
- - clean/remove unused import
- - Split card and player into sub-namespaces
- - Implement features:
-    - Charity
-    - @everyone
-    - Transmutate
- - Add admin commands:
-    - eval
+ - Mutexes on db access

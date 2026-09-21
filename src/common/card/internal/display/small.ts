@@ -22,3 +22,14 @@ export function getSmallHandDisplay(hand: Card[], cut: Card[] = [], fullPip: boo
     }
     return result;
 }
+
+
+export function renameMeLaterTransmutationDisplayButSmall(left: Card, right: Card, arrow: "->" | "<-" | "<->" = "->"): string {
+    const leftDisplay = getSmallCardDisplay([left]);
+    const rightDisplay = getSmallCardDisplay([right]);
+
+    // pad arrow so it looks slightly nicer
+    arrow = " " + arrow + " ";
+
+    return leftDisplay + arrow + rightDisplay;
+}
