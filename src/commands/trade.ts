@@ -37,7 +37,12 @@ registerSlashCommand(
         const response = await interaction.reply('connecting link cables...');
         response.delete();
 
-        const target = interaction.options.getMember("target")! as GuildMember;
+        const target = interaction.options.getMember("target") as GuildMember;
+
+        if (!target) {
+            await replyEphemeral(interaction, "target is null");
+            return;
+        }
 
         if (target.user.id == interaction.user.id) {
             await replyEphemeral(interaction, "you may not do this as I assume it will break soemthing");

@@ -5,13 +5,6 @@ registerTarot({
     card: "The Hanged Man",
     description: "removes a modifier from a card",
     face: [
-        // ╭───────╮
-        // │  XII  │
-        // │ ──┬── │
-        // │   |_  │
-        // │  /%/  │
-        // │  {)   │
-        // ╰───────╯
         "╭───────╮",
         "│  XII  │",
         "│ ──┬── │",
@@ -24,6 +17,7 @@ registerTarot({
     callback: async (user, hand, selectedIndices) => {
         return await transformCards(user, hand, selectedIndices, (card) => {
             card.modifier = undefined;
+            delete card.modifier;
             delete card.modifierValue;
             return card;
         });

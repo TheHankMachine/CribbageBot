@@ -2,14 +2,28 @@ import { User } from "discord.js";
 import { Definitions } from "./internal/definitions.js";
 import { Hand } from "../card/card.js";
 
-
-import "./internal/tarot-cards/the-hanged-man.js";
-import "./internal/tarot-cards/the-magician.js";
-import "./internal/tarot-cards/the-hierophant.js";
-import "./internal/tarot-cards/the-lovers.js";
-import "./internal/tarot-cards/strength.js";
-import "./internal/tarot-cards/the-empress.js";
-try { require("./internal/tarot-cards/the-fool.js"); } catch (e) { ; }
+/*   0   - The Fool           */ try { require("./internal/tarot-cards/the-fool.js"); } catch (e) { ; }
+/*   I   - The Magician       */ import "./internal/tarot-cards/the-magician.js";
+/*  II   - The High Priestess */ 
+/*  III  - The Empress        */ import "./internal/tarot-cards/the-empress.js";
+/*  IV   - The Emperor        */
+/*   V   - The Hierophant     */ import "./internal/tarot-cards/the-hierophant.js";
+/*  VI   - The Lovers         */ import "./internal/tarot-cards/the-lovers.js";
+/*  VII  - The Chariot        */ import "./internal/tarot-cards/the-chariot.js";
+/*  VIII - Strength           */ import "./internal/tarot-cards/strength.js";
+/*  IX   - The Hermit         */ 
+/*   X   - Wheel of Fortune   */
+/*  XI   - Justice            */ 
+/*  XII  - The Hanged man     */ import "./internal/tarot-cards/the-hanged-man.js";
+/*  XIII - Death              */ import "./internal/tarot-cards/death.js";
+/*  XIV  - Temperance         */ 
+/*  XV   - The Devil          */ 
+/*  XVI  - The Tower          */ 
+/*  XVII - The Star           */ import "./internal/tarot-cards/the-star.js";
+/* XVIII - The Moon           */ import "./internal/tarot-cards/the-moon.js";
+/*  XIX  - The Sun            */ import "./internal/tarot-cards/the-sun.js";
+/*  XX   - The Judgement      */
+/*  XXI  - The World          */ import "./internal/tarot-cards/the-world.js";
 
 
 export type TarotCard = string;

@@ -18,8 +18,13 @@ registerSlashCommand(
         ),
     async (interaction) => {
 
-        const target = interaction.options.getMember("target")! as GuildMember;
+        const target = interaction.options.getMember("target") as GuildMember;
         const amount = interaction.options.getInteger("amount")!
+
+        if (!target) {
+            await replyEphemeral(interaction, "target is null");
+            return;
+        }
 
         // if (member.user.id == interaction.user.id)
 

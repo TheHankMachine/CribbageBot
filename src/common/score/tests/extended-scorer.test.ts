@@ -33,3 +33,11 @@ testScore(["A♠", "3,#♥"], 3n, "testing length rank in right hand of union mo
 
 testScore([">>", "#♥", "10♣"], 5n, "testing copy right of length rank 1");
 testScore(["4♣", ">>", "#♥", "10♣"], 7n, "testing copy right of length rank 1");
+
+
+testScore(["4♥", "3:f♥", "7♥", "10♥"], 8n, "testing doubled flush");
+testScore([["4♣", "3:f♣", "7♣", "10:f♣"], ["9♣"]], 20n, "testing qaudrupled flush flush");
+
+testScore(["4♥", "4:p♦"], 4n, "testing doubled pair");
+testScore(["4♥", "4♥", "4:p♦"], 12n, "testing doubled trips");
+testScore(["5:p♠", "5:p♥", "5:p♦", "5:p♣"], 200n, "testing absurd pair quad");

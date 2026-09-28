@@ -1,3 +1,4 @@
+import { ScoringComponent } from "../../../score/scoring-component.js";
 import { Card } from "../../card.js";
 import { registerModifier } from "./definitions.js";
 
@@ -43,6 +44,37 @@ registerModifier({
     modifierValueType: "number",
     scoreCallback: (scorer, card, _) => {
         scorer.bonus += Number(card.modifierValue);
+        return false;
+    }
+});
+
+
+registerModifier({
+    modifier: ":f",
+    modifierValueType: undefined,
+    scoreCallback: (scorer, card, _) => {
+        scorer.scoreMults[ScoringComponent.FLUSH] *= 2;
+        return false;
+    }
+});
+
+
+
+registerModifier({
+    modifier: ":p",
+    modifierValueType: undefined,
+    scoreCallback: (scorer, card, _) => {
+        scorer.scoreMults[ScoringComponent.PAIR] *= 2;
+        return false;
+    }
+});
+
+
+registerModifier({
+    modifier: ":15",
+    modifierValueType: undefined,
+    scoreCallback: (scorer, card, _) => {
+        scorer.scoreMults[ScoringComponent.FIFTEEN] *= 2;
         return false;
     }
 });
