@@ -1,6 +1,6 @@
 import { registerOnAddReactionHandler, registerSlashCommand } from "../bot.js";
 import { type CacheType, ChatInputCommandInteraction, GuildMember, MessageReaction, SlashCommandBuilder, TextChannel, User } from "discord.js"
-import * as Constants from "../constants.js";
+import { Constants } from "../constants.js";
 import { Player } from "../common/player/player.js";
 import { replyEphemeral } from "../common/ephemeral.js";
 import { getNick } from "../common/nick.js";

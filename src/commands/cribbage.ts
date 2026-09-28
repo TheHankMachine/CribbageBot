@@ -3,7 +3,7 @@ import { registerOnAddReactionHandler, registerOnRemoveReactionHandler, register
 import { getUserData, setUserData } from "../common/db.js";
 import { Card } from "../common/card/card.js";
 import { clearMessage, sendImpersonatedReactionMessage, sendLocationReactionMessage } from "../common/reactions/reaction-message.js";
-import * as Constants from "../constants.js";
+import { Constants } from "../constants.js";
 import { Player } from "../common/player/player.js"
 import { sendLocationMessage } from "../common/impersonate.js";
 import { replyEphemeral } from "../common/ephemeral.js";

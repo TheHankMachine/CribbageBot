@@ -1,7 +1,7 @@
 import { registerSlashCommand } from '../../bot.js';
 import { MessageFlags, SlashCommandBuilder } from 'discord.js';
 import { Player } from '../../common/player/player.js';
-import * as Constants from '../../constants.js';
+import { Constants } from '../../constants.js';
 
 
 registerSlashCommand(

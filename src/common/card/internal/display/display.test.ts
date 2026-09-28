@@ -1,6 +1,6 @@
 import { assert, expect, test } from 'vitest'
 import { Display } from "./display.js"
-import * as Constants from "../../../../constants.js"
+import { Constants } from "../../../../constants.js"
 
 
 const ACE_OF_SPADES = { rank: "A", suit: 0 };

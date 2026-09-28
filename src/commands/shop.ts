@@ -2,7 +2,7 @@
 // import { registerOnAddReactionHandler, registerSlashCommand } from "../bot.js";
 // import { Card } from "../common/card/card.js";
 // import { getUserData, setUserData } from "../common/db.js";
-// import * as Constants from "../constants.js"
+// import { Constants } from "../constants.js"
 // import { clearMessage, sendLocationReactionMessage } from "../common/reactionMessage.js";
 // import { ansiWrap, editImpersonatedMessage } from "../common/impersonate.js";
 // import { Player } from "../common/player/player.js"

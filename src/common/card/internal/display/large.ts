@@ -1,6 +1,6 @@
 import { Card } from "../../card.js"
 import { ANSI_CARD_BACKGROUND, ANSI_CLEAR, ANSI_SUITS, CARD_BORDER, CARD_BORDER_HEIGHT, SUIT_SYMBOLS } from "./constants.js";
-import * as Constants from "../../../../constants.js"
+import { Constants } from "../../../../constants.js"
 import { getSmallHandDisplay } from "./small.js";
 
 

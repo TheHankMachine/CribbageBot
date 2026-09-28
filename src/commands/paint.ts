@@ -2,7 +2,7 @@ import { registerOnAddReactionHandler, registerSlashCommand } from "../bot.js";
 import { type CacheType, ChatInputCommandInteraction, MessageReaction, SlashCommandBuilder, TextChannel, User } from "discord.js"
 import { sendLocationReactionMessage } from "../common/reactions/reaction-message.js";
 import { Card } from "../common/card/card.js";
-import * as Constants from "../constants.js"
+import { Constants } from "../constants.js"
 import { replyEphemeral } from "../common/ephemeral.js";
 import { getDeck } from "../common/player/internal/deck.js";
 import { Player } from "../common/player/player.js";

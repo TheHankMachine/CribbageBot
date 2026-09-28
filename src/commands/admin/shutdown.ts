@@ -1,6 +1,6 @@
 import { registerSlashCommand, shutdown } from '../../bot.js';
 import { MessageFlags, SlashCommandBuilder } from 'discord.js';
-import * as Constants from '../../constants.js';
+import { Constants } from '../../constants.js';
 import { replyEphemeral } from '../../common/ephemeral.js';
 
 

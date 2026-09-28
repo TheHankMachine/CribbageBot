@@ -1,7 +1,7 @@
 import { Card, Hand } from "../card/card.js";
 import { BaseScorer } from "./base-scorer.js";
 import { ScoringComponent } from "./scoring-component.js";
-import * as Constants from "../../constants.js"
+import { Constants } from "../../constants.js"
 import { Definitions as RankDefinitions } from "../card/internal/rank/definitions.js";
 import { Definitions as ModifierDefinitions } from "../card/internal/modifier/definitions.js";
 

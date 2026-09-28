@@ -1,5 +1,5 @@
 import { Card } from "../card.js";
-import * as Constants from "../../../constants.js"
+import { Constants } from "../../../constants.js"
 
 
 export function isSuit(card: Card, suit: Card.Suit) {

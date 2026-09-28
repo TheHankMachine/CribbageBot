@@ -2,7 +2,7 @@ import { Card } from "../../../card/card.js";
 import { Player } from "../../../player/player.js";
 import { registerTarot } from "../definitions.js";
 import { transformCards } from "../util.js";
-import * as Constants from "../../../../constants.js"
+import { Constants } from "../../../../constants.js"
 
 const MAX_HERMIT_MONKEY = 35;
 

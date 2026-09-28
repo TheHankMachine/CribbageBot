@@ -1,4 +1,4 @@
-import * as Constants from "../../constants.js";
+import { Constants } from "../../constants.js";
 import { Card, Hand } from "../card/card.js"
 
 
