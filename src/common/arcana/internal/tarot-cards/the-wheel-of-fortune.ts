@@ -17,11 +17,19 @@ function geoCDFApprox(p: number): number {
 registerTarot({
     card: "The Wheel of Fortune",
     description: "randomizes a card",
-    face: [],
+    face: [
+        String.raw`╭───────╮`,
+        String.raw`│   X   │`,
+        String.raw`│y╭─┬─╮v│`,
+        String.raw`│ ├ + ┤ │`,
+        String.raw`│>╰─┴─╯_│`,
+        String.raw`│8oo o8o│`,
+        String.raw`╰───────╯`
+    ],
     nSelect: 1,
     callback: async (user, hand, selectedIndices) => {
         const DO_NOTHING_CHANCE = 0.125;
-        const INCLUDE_MODIFIER_CHANCE = 0.65;
+        const INCLUDE_MODIFIER_CHANCE = 0.45;
 
         if (Math.random() < DO_NOTHING_CHANCE) {
             return "Nope!";
@@ -39,12 +47,12 @@ registerTarot({
                 
                 const valueType = Card.Modifier.getValueType(card.modifier);
                 if (valueType == "number") {
-                    card.modifierValue = 2 + geoCDFApprox(0.2);
+                    card.modifierValue = Math.min(2 + geoCDFApprox(0.2), 10);
                 } else if (valueType == "rank") {
                     card.modifierValue = ranks[Math.floor(Math.random() * ranks.length)]; 
                 } else if (valueType == undefined) {
                     // these are the good modifiers; make them rare
-                    if (Math.random() < 0.5) {
+                    if (Math.random() < 0.4 && card.modifier != ":f") {
                         // lol, get rekt.
                         delete card.modifier;
                     }

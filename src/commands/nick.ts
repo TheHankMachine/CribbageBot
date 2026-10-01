@@ -3,7 +3,7 @@ import { type CacheType, ChatInputCommandInteraction, GuildMember, MessageFlags,
 import { replyEphemeral } from "../common/ephemeral.js";
 import { setNickName } from "../common/nick.js";
 import { tryPurchase } from "../common/player/internal/balance.js";
-import * as Consants from "../constants.js"
+import { Constants } from "../constants.js"
 
 
 const MAX_NICK_LENGTH = 32;
@@ -12,7 +12,7 @@ const RENICK_COST = 10;
 
 registerSlashCommand(
     new SlashCommandBuilder().setName("nick")
-        .setDescription(`changes a target's nickname. costs ${RENICK_COST} ${Consants.CURRENCY_NAME}`)
+        .setDescription(`changes a target's nickname. costs ${RENICK_COST} ${Constants.CURRENCY_NAME}`)
         .addMentionableOption(option => option.setName('target')
             .setDescription('the user you want to target')
             .setRequired(true),

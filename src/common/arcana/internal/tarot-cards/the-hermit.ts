@@ -4,7 +4,7 @@ import { registerTarot } from "../definitions.js";
 import { transformCards } from "../util.js";
 import { Constants } from "../../../../constants.js"
 
-const MAX_HERMIT_MONKEY = 35;
+const MAX_HERMIT_MONKEY = 60;
 
 registerTarot({
     card: "The Hermit",

@@ -94,3 +94,21 @@ registerRank({
         return false;
     }
 });
+
+
+// blank
+registerRank({
+    rank: "_",
+    value: -1,
+    face: [
+        "_      ", 
+        "       ", 
+        "       ", 
+        "       ", 
+        "      _"
+    ],
+    special: true,
+    scoreCallback: (scorer, card, backlog) => {
+        return true;
+    }
+});

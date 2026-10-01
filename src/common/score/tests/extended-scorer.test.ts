@@ -41,3 +41,5 @@ testScore([["4♣", "3:f♣", "7♣", "10:f♣"], ["9♣"]], 20n, "testing qaudr
 testScore(["4♥", "4:p♦"], 4n, "testing doubled pair");
 testScore(["4♥", "4♥", "4:p♦"], 12n, "testing doubled trips");
 testScore(["5:p♠", "5:p♥", "5:p♦", "5:p♣"], 200n, "testing absurd pair quad");
+
+testScore(["2+-5♠", "8♥"], -5n, "testing negative bonus");

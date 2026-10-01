@@ -5,7 +5,7 @@ import { transformCards } from "../util.js";
 
 registerTarot({
     card: "The Empress",
-    description: "sets a card to *2",
+    description: "overwrites an exiting modifier to *2",
     face: [
         String.raw`╭───────╮`,
         String.raw`│  III  │`,
@@ -18,6 +18,7 @@ registerTarot({
     nSelect: 1,
     callback: async (user, hand, selectedIndices) => {
         return await transformCards(user, hand, selectedIndices, (card) => {
+            if (card.modifier == undefined) return undefined;
             card.modifier = "*";
             card.modifierValue = 2;
             return card;

@@ -5,7 +5,7 @@ import { transformCards } from "../util.js";
 
 registerTarot({
     card: "The Moon",
-    description: "converts cards to clubs",
+    description: "Converts cards to clubs",
     face: [
         String.raw`╭───────╮`,
         String.raw`│ XVIII │`,

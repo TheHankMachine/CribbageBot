@@ -4,26 +4,27 @@ import { Hand } from "../card/card.js";
 
 /*   0   - The Fool           */ try { require("./internal/tarot-cards/the-fool.js"); } catch (e) { ; }
 /*   I   - The Magician       */ import "./internal/tarot-cards/the-magician.js";
-/*  II   - The High Priestess */ 
+/*  II   - The High Priestess */ import "./internal/tarot-cards/the-high-priestess.js";
 /*  III  - The Empress        */ import "./internal/tarot-cards/the-empress.js";
-/*  IV   - The Emperor        */
+/*  IV   - The Emperor        */ import "./internal/tarot-cards/the-emperor.js";
 /*   V   - The Hierophant     */ import "./internal/tarot-cards/the-hierophant.js";
 /*  VI   - The Lovers         */ import "./internal/tarot-cards/the-lovers.js";
 /*  VII  - The Chariot        */ import "./internal/tarot-cards/the-chariot.js";
 /*  VIII - Strength           */ import "./internal/tarot-cards/strength.js";
-/*  IX   - The Hermit         */ 
-/*   X   - Wheel of Fortune   */
-/*  XI   - Justice            */ 
+/*  IX   - The Hermit         */ import "./internal/tarot-cards/the-hermit.js";
+/*   X   - Wheel of Fortune   */ import "./internal/tarot-cards/the-wheel-of-fortune.js";
+/*  XI   - Justice            */ import "./internal/tarot-cards/justice.js";
 /*  XII  - The Hanged man     */ import "./internal/tarot-cards/the-hanged-man.js";
 /*  XIII - Death              */ import "./internal/tarot-cards/death.js";
-/*  XIV  - Temperance         */ 
-/*  XV   - The Devil          */ 
-/*  XVI  - The Tower          */ 
+/*  XIV  - Temperance         */ import "./internal/tarot-cards/temperance.js";
+/*  XV   - The Devil          */ import "./internal/tarot-cards/the-devil.js";
+/*  XVI  - The Tower          */ import "./internal/tarot-cards/the-tower.js";
 /*  XVII - The Star           */ import "./internal/tarot-cards/the-star.js";
 /* XVIII - The Moon           */ import "./internal/tarot-cards/the-moon.js";
 /*  XIX  - The Sun            */ import "./internal/tarot-cards/the-sun.js";
 /*  XX   - The Judgement      */
 /*  XXI  - The World          */ import "./internal/tarot-cards/the-world.js";
+/*       - The Joker          */ 
 
 
 export type TarotCard = string;
