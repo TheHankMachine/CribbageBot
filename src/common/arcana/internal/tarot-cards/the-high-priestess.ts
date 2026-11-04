@@ -1,11 +1,12 @@
 import { Constants } from "../../../../constants.js";
 import { Card } from "../../../card/card.js";
 import { Player } from "../../../player/player.js";
+import { Arcana } from "../../arcana.js";
 import { registerTarot } from "../definitions.js";
 import { transformCards } from "../util.js";
 
 
-const AWARD = 100;
+const AWARD = Arcana.PACK_COST * 2;
 
 registerTarot({
     card: "The High Priestess",

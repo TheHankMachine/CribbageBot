@@ -3,8 +3,9 @@ import { Player } from "../../../player/player.js";
 import { registerTarot } from "../definitions.js";
 import { transformCards } from "../util.js";
 import { Constants } from "../../../../constants.js"
+import { Arcana } from "../../arcana.js";
 
-const MAX_HERMIT_MONKEY = 60;
+const MAX_HERMIT_MONKEY = Arcana.PACK_COST + 20;
 
 registerTarot({
     card: "The Hermit",

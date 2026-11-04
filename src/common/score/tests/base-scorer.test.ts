@@ -27,3 +27,4 @@ testScore([["J?", "3♣", "A♦"], ["8?"]], 1n, "testing nobs wild jack and wild
 
 
 testScore([["J♠", "5♠", "7♠", "J?"], ["9?"]], 13n, "testing luka's example hand")
+testScore([["Q?", "10?", "10?", "J?"], ["2♦"]], 14n, "testing luka's flush hand")

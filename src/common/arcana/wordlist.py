@@ -1,0 +1,25 @@
+words = """
+potato
+perpetual
+screeching
+man
+advertisement
+grateful
+fanatical
+theory
+skillful
+erratic
+shape
+print
+meeting
+four
+steel
+standing
+weigh
+minute
+force
+amount
+whip
+clover
+wave
+nonstop""".split("\n")

@@ -4,7 +4,7 @@ import { transformCards } from "../util.js";
 
 registerTarot({
     card: "The Hierophant",
-    description: "gives +2 modifer to a card (stacks on preexiting + modifier)",
+    description: "gives +2 modifer to a card (stacks on preexisting + modifier)",
     face: [
         String.raw`╭───────╮`,
         String.raw`│   V   │`,

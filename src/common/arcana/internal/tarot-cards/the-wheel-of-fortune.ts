@@ -52,7 +52,7 @@ registerTarot({
                     card.modifierValue = ranks[Math.floor(Math.random() * ranks.length)]; 
                 } else if (valueType == undefined) {
                     // these are the good modifiers; make them rare
-                    if (Math.random() < 0.4 && card.modifier != ":f") {
+                    if (Math.random() < 0.33 && card.modifier != ":f") {
                         // lol, get rekt.
                         delete card.modifier;
                     }

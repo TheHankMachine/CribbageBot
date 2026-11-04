@@ -31,3 +31,14 @@ export async function transformCards(
 
     return result;
 }
+
+export function getRandOptionWeighted<T>(weightedOptions: {value: T, weight: number}[]): T {
+    let r = Math.random() * weightedOptions.map(o => o.weight).reduce((a, b) => a + b);
+    for (let o of weightedOptions) {
+        r -= o.weight;
+        if (r <= 0) {
+            return o.value;
+        }
+    }
+    return weightedOptions[weightedOptions.length - 1].value;
+}

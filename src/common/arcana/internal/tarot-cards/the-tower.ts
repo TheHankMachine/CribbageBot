@@ -6,7 +6,7 @@ import { transformCards } from "../util.js";
 
 registerTarot({
     card: "The Tower",
-    description: "sets selected card to #,#; sets money to 0",
+    description: "increases the cost of tarot cards for everyone",
     face: [
         String.raw`╭───────╮`,
         String.raw`│  XVI  │`,
@@ -18,14 +18,15 @@ registerTarot({
     ],
     nSelect: 1,
     callback: async (user, hand, selectedIndices) => {
-        const balance = await Player.getBalance(user);
-        await Player.giveMoney(user, -balance);
+        return "FINISH ME JACKASS";
+        // const balance = await Player.getBalance(user);
+        // await Player.giveMoney(user, -balance);
 
-        return await transformCards(user, hand, selectedIndices, (card) => {
-            card.rank = "#";
-            card.modifier = ",";
-            card.modifierValue = "#";
-            return card;
-        });
+        // return await transformCards(user, hand, selectedIndices, (card) => {
+        //     card.rank = "#";
+        //     card.modifier = ",";
+        //     card.modifierValue = "#";
+        //     return card;
+        // });
     }
 });

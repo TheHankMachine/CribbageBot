@@ -29,7 +29,6 @@ import { Hand } from "../card/card.js";
 
 export type TarotCard = string;
 
-
 const ANSI_CARD_BACKGROUND = "[47m"; 
 const ANSI_CLEAR = "[0m";
 const ANSI_BLACK = "[30m"
@@ -41,6 +40,8 @@ function hasAnsi(str: string): boolean {
 
 
 export namespace Arcana {
+
+    export const PACK_COST = 65;
 
     export function all(): TarotCard[] {
         return Definitions.cards;

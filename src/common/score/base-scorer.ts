@@ -1,9 +1,7 @@
 import { Constants } from "../../constants.js";
 import { Card, Hand } from "../card/card.js"
 
-
 const MIN_RUN_LENGTH = 3;
-
 
 /**
  * Only support base cribbage scoring rules.
@@ -13,17 +11,15 @@ const MIN_RUN_LENGTH = 3;
  */
 export class BaseScorer {
 		
-
 	private rankCount: Record<Card.Rank, number> = {};
     private sumPossibilities: bigint[];
 	
-    private handSuitCount: Record<Card.Suit, number> = new Array(Card.Suit.length).fill(0);
-	private cutSuitsCount: Record<Card.Suit, number> = new Array(Card.Suit.length).fill(0);
-    private jackSuitCount: Record<Card.Suit, number> = new Array(Card.Suit.length).fill(0);
+    private handNonSuitCounts: 	Record<Card.Suit, number> = new Array(Card.Suit.length).fill(0);
+    private handJackSuitCounts: Record<Card.Suit, number> = new Array(Card.Suit.length).fill(0);
+	private cutSuitCounts: 		Record<Card.Suit, number> = new Array(Card.Suit.length).fill(0);
 
 	private cutJackCount: number = 0;
 	private cardCount: number = 0;
-
 
     constructor(hand: Hand = [], cut: Card[] = []) {
         this.sumPossibilities = new Array(15 + 1).fill(0n);
@@ -33,7 +29,6 @@ export class BaseScorer {
 		cut.forEach(card => this.addCutCard(card));
     }
 
-
     public addHandCard(card: Card): void {
         this.maintainRankCount(card);
         this.maintainSumPossibilities(card);
@@ -42,10 +37,9 @@ export class BaseScorer {
 		this.cardCount += 1;
 
         if (card.rank == 'J') {
-            this.jackSuitCount[card.suit] += 1;
+            this.handJackSuitCounts[card.suit] += 1;
         }
     }
-
 
     public addCutCard(card: Card): void {
 		this.maintainRankCount(card);
@@ -57,11 +51,9 @@ export class BaseScorer {
 		}
 	}
 
-
     private maintainRankCount(card: Card): void {
         this.rankCount[card.rank] = (this.rankCount[card.rank] ?? 0) + 1;
     }
-
 
     private maintainSumPossibilities(card: Card): void {
         const value = Card.getRankValue(card);
@@ -71,21 +63,18 @@ export class BaseScorer {
         }
     }
 
-
 	private maintainHandFlush(card: Card): void {
 		for (const suit of Card.Suit.basic()) {
 			// +=+! is cursed
-			this.handSuitCount[suit] += +!Card.isSuit(card, suit);
+			this.handNonSuitCounts[suit] += +!Card.isSuit(card, suit);
 		}
 	}
-
 
 	private maintainCutFlush(card: Card): void {
 		for (const suit of Card.Suit.basic()) {
-			this.cutSuitsCount[suit] += +Card.isSuit(card, suit);
+			this.cutSuitCounts[suit] += +Card.isSuit(card, suit);
 		}
 	}
-
 
 	public getRunScore(): bigint {
 		let score: bigint = 0n;
@@ -109,7 +98,6 @@ export class BaseScorer {
 		return score;
 	}
 
-
 	public getPairScore(): bigint {
 		let score = 0;
 		for (let rankIndex in this.rankCount) {
@@ -118,39 +106,34 @@ export class BaseScorer {
 		return BigInt(score);
 	}
 
-
 	public getFifteensScore(): bigint {
 	    return 2n * this.sumPossibilities[15];
  	}
 
-
 	public getFlushScore(): bigint {
-		let flushSuit: Card.Suit = -1;
+		let flushScore = 0;
 		for (const suit of Card.Suit.basic()) {
-			if (this.handSuitCount[suit] == 0) {
-				flushSuit = suit;
-				break;
+			if (this.handNonSuitCounts[suit] == 0) {
+				flushScore = Math.max(
+					flushScore,
+					this.cardCount + this.cutSuitCounts[suit]
+				);
 			}
 		}
-		if (flushSuit == -1) {
-			return 0n;
-		}
-		return BigInt(this.cardCount + this.cutSuitsCount[flushSuit]);
-	}
 
+		return BigInt(flushScore);
+	}
 
 	public getNobsScore(): bigint {
 		let score = 0;
 		for (const suit of Card.Suit.basic()) {
-			score += this.jackSuitCount[suit] * this.cutSuitsCount[suit];
+			score += this.handJackSuitCounts[suit] * this.cutSuitCounts[suit];
 		}
-		score += this.jackSuitCount[Card.Suit.WILD];
+		score += this.handJackSuitCounts[Card.Suit.WILD];
 		return BigInt(score);
 	}
-
 
 	public getNibsScore(): bigint {
 		return 2n * BigInt(this.cutJackCount);
 	}
-
 }
