@@ -6,9 +6,9 @@ import { replyEphemeral } from '../../common/ephemeral.js';
 
 const EXIT_CODES: Record<string, number> = {
     restart: 0,
-    terminate: 0x48414C54,  // HALT in hexidecimal
-    rebuild:   0x4d414b45,  // MAKE in hexicdecimal
-    gitpull:   0x50554c4c,  // PULL in hexicdecimal
+    terminate: 0x48,  // HALT in hexidecimal
+    rebuild:   0x4d,  // MAKE in hexicdecimal
+    gitpull:   0x50,  // PULL in hexicdecimal
 }
 
 

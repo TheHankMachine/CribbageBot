@@ -6,9 +6,9 @@ import os
 
 LOG_DIR = "./logs"
 LOGGING_TIME_FORMAT = "%Y %b %d %H %M %S"
-TERMINATE_CODE  = 0x48414C54 # HALT in hexidecimal
-REBUILD_CODE    = 0x4d414b45 # MAKE in hexicdecimal
-GIT_PULL_CODE   = 0x50554c4c # PULL in hexicdecimal
+TERMINATE_CODE  = 0x48 # HALT in hexidecimal
+REBUILD_CODE    = 0x4d # MAKE in hexicdecimal
+GIT_PULL_CODE   = 0x50 # PULL in hexicdecimal
 MIN_UPTIME_BEFORE_SHUTOFF = 10
 
 
