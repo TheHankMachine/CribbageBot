@@ -58,6 +58,20 @@ registerOnAddReactionHandler("arcana-tarot-confirm", async (user, reaction) => {
         return;
     }
 
+    const today = Constants.today();
+    const lastPlayed = await getUserData<string>(user.id, "arcana:date", "");
+
+    if (
+        today == lastPlayed 
+        && user.id != process.env.ADMIN_USER_ID
+        && !process.env.ADMIN_EVERYONE
+    ) {
+        await reaction.users.remove(user);
+        return;
+    }
+
+    await setUserData<string>(user.id, "arcana:date", today);
+
     const cost = await Arcana.getPackCost();
     if (!(await Player.tryPurchase(user, cost))) {
         await reaction.users.remove(user);
