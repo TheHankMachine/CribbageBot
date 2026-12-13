@@ -1,11 +1,11 @@
-import { User } from "discord.js";
+import { User } from "../../user.js";
 import { Card, Hand } from "../../card/card.js";
 import { Player } from "../../player/player.js";
 
 export async function transformCards(
-    user: User, 
-    hand: Hand, 
-    selectedIndices: number[], 
+    user: User,
+    hand: Hand,
+    selectedIndices: number[],
     transformCallback: (card: Card) => (Card | undefined)
 ): Promise<string> {
     const selection = hand.filter((_, i) => selectedIndices.includes(i));
@@ -17,7 +17,7 @@ export async function transformCards(
         const newCard = transformCallback({ ...card });
         if (newCard == undefined) continue;
 
-        const removed  = await Player.removeCard(user, card);
+        const removed = await Player.removeCard(user, card);
         if (!removed) continue;
 
         await Player.giveCard(user, newCard);
@@ -32,7 +32,7 @@ export async function transformCards(
     return result;
 }
 
-export function getRandOptionWeighted<T>(weightedOptions: {value: T, weight: number}[]): T {
+export function getRandOptionWeighted<T>(weightedOptions: { value: T, weight: number }[]): T {
     let r = Math.random() * weightedOptions.map(o => o.weight).reduce((a, b) => a + b);
     for (let o of weightedOptions) {
         r -= o.weight;

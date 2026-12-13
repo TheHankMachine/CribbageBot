@@ -3,10 +3,9 @@ import { Player } from "../../../player/player.js";
 import { registerTarot } from "../definitions.js";
 import { transformCards } from "../util.js";
 
-
 registerTarot({
     card: "The Devil",
-    description: "gives +-8 to left card and +4 to right card",
+    description: "gives +-8 to left card and +5 to right card",
     face: [
         String.raw`╭───────╮`,
         String.raw`│  XV   │`,
@@ -21,7 +20,7 @@ registerTarot({
         selectedIndices.sort();
         let i = 0;
         return await transformCards(user, hand, selectedIndices, (card) => {
-            const bonus = i == 0 ? -8 : 4;
+            const bonus = i == 0 ? -8 : 5;
             if (card.modifier == "+") {
                 card.modifierValue = Number(card.modifierValue) + bonus;
             } else {

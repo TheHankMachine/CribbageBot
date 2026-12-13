@@ -49,3 +49,8 @@ export async function setUserData<T>(userId: string, key: string, value: T) {
 export async function getUserData<T>(userId: string, key: string, defaultValue: T): Promise<T>  {
     return await getJsonFile<T>(`${userId}-${key}`, defaultValue);
 }
+
+export async function wipeDb() {
+    await fs.rm(DB_PATH, { recursive: true, force: true });
+    await fs.mkdir(DB_PATH);
+}

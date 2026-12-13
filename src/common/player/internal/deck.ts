@@ -1,15 +1,16 @@
 // import { getCardCost } from './shop.js';
 // import { Card, suit, rank } from '../classes/card.js';
-import type { User } from 'discord.js';
+import type { User } from '../../user.js';
 import { Constants } from '../../../constants.js';
 import { Card, Deck } from "../../card/card.js";
 import { getUserData, setUserData } from '../../db.js';
+import { sortDeck } from './deck-sort.js';
 
 
 export function initDeck(): Deck {
     const deck: Deck = [];
     for (const suit of [Card.Suit.SPADES, Card.Suit.HEARTS, Card.Suit.CLUBS, Card.Suit.DIAMONDS]) {
-        for (const rank of Constants.STANDARD_RANK_SYMBOLS) {
+        for (const rank of Card.Rank.standard()) {
             deck.push({ rank: rank, suit: suit });
         }
     }
@@ -59,18 +60,9 @@ const BASE_CARD_COST = 10;
 const DECK_WORTH_MULT = 2.5;
 
 
-const RANK_ORDER: Record<Card.Rank, number> = {};
-["0", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "F", "B"].forEach((rank, i) => RANK_ORDER[rank] = i);
-
-
 export async function getAndSortDeck(user: User): Promise<Deck> {
     const deck = await getDeck(user, false);
-    deck.sort((a, b) => {
-        if (a.suit != b.suit) {
-            return a.suit - b.suit;
-        }
-        return RANK_ORDER[a.rank] - RANK_ORDER[b.rank];
-    });
+    sortDeck(deck);
     await setUserData<Deck>(user.id, "deck", deck);
     return deck;
 }

@@ -19,12 +19,12 @@ registerTarot({
     nSelect: 2,
     callback: async (user, hand, selectedIndices) => {
         selectedIndices.sort();
-        
+
         const left = hand[selectedIndices[0]];
         const right = hand[selectedIndices[1]];
 
         if (left.modifier != "*" || right.modifier != "*") {
-           return "nothing happend (a card had no mult)"; 
+            return "nothing happend (a card had no mult)";
         }
 
         if (left.modifierValue != right.modifierValue) {
@@ -49,6 +49,6 @@ registerTarot({
         return "" +
             + Card.Display.renameMeLaterTransmutationDisplayButSmall(left, leftCopy, "->") + "\n"
             + Card.Display.renameMeLaterTransmutationDisplayButSmall(right, rightCopy, "->") + "\n";
-            
+
     }
 });

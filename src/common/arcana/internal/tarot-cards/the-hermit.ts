@@ -5,11 +5,9 @@ import { transformCards } from "../util.js";
 import { Constants } from "../../../../constants.js"
 import { Arcana } from "../../arcana.js";
 
-const MAX_HERMIT_MONKEY = Arcana.PACK_COST + 20;
-
 registerTarot({
     card: "The Hermit",
-    description: `doubles ${Constants.CURRENCY_NAME} (max ${MAX_HERMIT_MONKEY} ${Constants.CURRENCY_NAME})`,
+    description: `doubles ${Constants.CURRENCY_NAME} (max cost of arcana pack)`,
     face: [
         String.raw`╭───────╮`,
         String.raw`│  IX   │`,
@@ -23,11 +21,11 @@ registerTarot({
     callback: async (user, hand, selectedIndices) => {
         const balance = await Player.getBalance(user);
         // if balance too large to be converted to number as an integer,
-        // then it is surely smaller than the maxmimum monkey anyway.
-        const monkey = Math.min(Number(balance), MAX_HERMIT_MONKEY);
+        // then it is surely larger than the maxmimum monkey anyway.
+        const monkey = Math.min(Number(balance), await Arcana.getPackCost());
 
         await Player.giveMoney(user, monkey);
 
-        return `you gained ${monkey} ${Constants.CURRENCY_NAME}`
+        return `you gained ${monkey} ${Constants.CURRENCY_NAME}`;
     }
 });

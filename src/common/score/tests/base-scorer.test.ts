@@ -1,4 +1,4 @@
-import { testScore } from "./testScore.js"
+import { testScore } from "./test-score.js"
 
 
 // export const SUIT_SYMBOLS = '♠♥♣♦? ';

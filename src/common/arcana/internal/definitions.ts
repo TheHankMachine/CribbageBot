@@ -1,10 +1,8 @@
-import { User } from "discord.js";
+import { User } from "../../user.js";
 import { Card } from "../../card/card.js";
-import { TarotCard } from "../arcana.js";
-
+import { TarotCard } from "./types.js";
 
 export type TarotCallback = (user: User, hand: Card[], selectedIndices: number[]) => Promise<string>;
-
 
 export type TarotDefinition = {
     card: TarotCard,
@@ -14,7 +12,6 @@ export type TarotDefinition = {
     callback: TarotCallback
 }
 
-
 export namespace Definitions {
     export const cards: TarotCard[] = [];
     export const descriptions: Record<TarotCard, string> = {};
@@ -22,7 +19,6 @@ export namespace Definitions {
     export const nSelect: Record<TarotCard, number> = {};
     export const callbacks: Record<TarotCard, TarotCallback> = {};
 }
-
 
 export function registerTarot(definition: TarotDefinition) {
     Definitions.cards.push(definition.card);

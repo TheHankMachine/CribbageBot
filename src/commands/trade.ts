@@ -27,7 +27,7 @@ type TradeData = {
 registerSlashCommand(
     new SlashCommandBuilder().setName("trade")
         // TODO: change description
-        .setDescription(`now you can stop asking for this`)
+        .setDescription(`lets you trade your carads with another player`)
         .addMentionableOption(option => option.setName('target')
             .setDescription(`the user you want to trade with`)
             .setRequired(true)

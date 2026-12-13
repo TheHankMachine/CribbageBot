@@ -2,7 +2,6 @@ import { Card } from "../../../card/card.js";
 import { registerTarot } from "../definitions.js";
 import { transformCards } from "../util.js";
 
-
 registerTarot({
     card: "Strength",
     description: "increases the rank of a card in run order",
@@ -24,7 +23,7 @@ registerTarot({
 
             const nextRank = standardRunOrder[(i + 1) % standardRunOrder.length];
             card.rank = nextRank;
-            
+
             return card;
         })
     }

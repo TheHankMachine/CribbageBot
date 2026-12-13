@@ -2,8 +2,6 @@ import { Card } from "../../../card/card.js";
 import { Player } from "../../../player/player.js";
 import { registerTarot } from "../definitions.js";
 import { transformCards } from "../util.js";
-import { Constants } from "../../../../constants.js"
-
 
 registerTarot({
     card: "Temperance",

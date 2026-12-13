@@ -5,7 +5,7 @@ import { transformCards } from "../util.js";
 
 registerTarot({
     card: "The Star",
-    description: "converts cards to clubs",
+    description: "converts cards to diamonds",
     face: [
         String.raw`╭───────╮`,
         String.raw`│ XVII  │`,
@@ -18,7 +18,7 @@ registerTarot({
     nSelect: 3,
     callback: async (user, hand, selectedIndices) => {
         return await transformCards(user, hand, selectedIndices, (card) => {
-            card.suit = Card.Suit.CLUBS;
+            card.suit = Card.Suit.DIAMONDS;
             return card;
         });
     }

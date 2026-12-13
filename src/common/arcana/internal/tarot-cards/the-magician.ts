@@ -4,7 +4,7 @@ import { transformCards } from "../util.js";
 
 registerTarot({
     card: "The Magician",
-    description: "sets card to a random special rank",
+    description: "sets the rank of the middle card to 0 and outer cards to blank",
     face: [
         String.raw`╭───────╮`,
         String.raw`│   I   │`,
@@ -14,13 +14,18 @@ registerTarot({
         String.raw`│|‾|/|  │`,
         String.raw`╰───────╯`
     ],
-    nSelect: 1,
+    nSelect: 3,
     callback: async (user, hand, selectedIndices) => {
         const specialRanks = Card.Rank.special();
 
-        return await transformCards(user, hand, selectedIndices, (card) =>  {
-            const rank = specialRanks[Math.floor(Math.random() * specialRanks.length)];
-            card.rank = rank;
+        let i = 0; 
+        return await transformCards(user, hand, selectedIndices, (card) => {
+            if (i === 1) {
+                card.rank = "0";
+            } else {
+                card.rank = "_";
+            }
+            i++;
             return card;
         });
     }

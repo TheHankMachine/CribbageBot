@@ -13,10 +13,9 @@ function geoCDFApprox(p: number): number {
 }
 
 
-// TODO: TEST!
 registerTarot({
     card: "The Wheel of Fortune",
-    description: "randomizes a card",
+    description: "randomizes a card with a chance to not work",
     face: [
         String.raw`╭───────╮`,
         String.raw`│   X   │`,
@@ -47,7 +46,11 @@ registerTarot({
                 
                 const valueType = Card.Modifier.getValueType(card.modifier);
                 if (valueType == "number") {
-                    card.modifierValue = Math.min(2 + geoCDFApprox(0.2), 10);
+                    card.modifierValue = Math.min(2 + geoCDFApprox(
+                        modifier == "*" ? 0.4 : 0.75
+                    ), 
+                        modifier == "*" ? 5 : 45
+                    );
                 } else if (valueType == "rank") {
                     card.modifierValue = ranks[Math.floor(Math.random() * ranks.length)]; 
                 } else if (valueType == undefined) {

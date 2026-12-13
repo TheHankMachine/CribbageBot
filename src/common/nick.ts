@@ -1,4 +1,4 @@
-import type { User } from "discord.js";
+import { User } from "./user.js"
 import { getJsonFile, setJsonFile } from "./db.js";
 
 
@@ -7,7 +7,7 @@ const userIdToNick: Record<string, string> = {};
 
 export function getNick(user: User): string {
     return userIdToNick[user.id];
-} 
+}
 
 
 export async function loadNicks() {

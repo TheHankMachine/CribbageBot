@@ -1,4 +1,4 @@
-import type { User } from "discord.js";
+import { User } from "../../user.js";
 import { getUserData, setUserData } from "../../db.js";
 
 

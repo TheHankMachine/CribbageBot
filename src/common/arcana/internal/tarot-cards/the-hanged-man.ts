@@ -3,7 +3,7 @@ import { transformCards } from "../util.js";
 
 registerTarot({
     card: "The Hanged Man",
-    description: "removes a modifier from a card",
+    description: "if both cards are the same rank, set both to >> rank",
     face: [
         "╭───────╮",
         "│  XII  │",
@@ -13,12 +13,17 @@ registerTarot({
         "│  {)   │",
         "╰───────╯"
     ],
-    nSelect: 1,
+    nSelect: 2,
     callback: async (user, hand, selectedIndices) => {
+        const left = hand[selectedIndices[0]];
+        const right = hand[selectedIndices[1]];
+
+        if (left.rank !== right.rank) {
+            return "nothing happened (ranks did not match)";
+        }
+
         return await transformCards(user, hand, selectedIndices, (card) => {
-            card.modifier = undefined;
-            delete card.modifier;
-            delete card.modifierValue;
+            card.rank = ">>";
             return card;
         });
     }

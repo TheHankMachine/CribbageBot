@@ -1,4 +1,4 @@
-import { testScore } from "./testScore.js"
+import { testScore } from "./test-score.js"
 
 
 testScore(["2,4♥", "2♦", "4♦"], 4n, "testing union modifier");

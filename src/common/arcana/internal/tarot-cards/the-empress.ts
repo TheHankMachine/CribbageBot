@@ -5,7 +5,7 @@ import { transformCards } from "../util.js";
 
 registerTarot({
     card: "The Empress",
-    description: "overwrites an exiting modifier to *2",
+    description: "if card has a modifier, overwrite it to *2",
     face: [
         String.raw`╭───────╮`,
         String.raw`│  III  │`,
