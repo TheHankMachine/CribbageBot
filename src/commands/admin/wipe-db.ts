@@ -3,6 +3,7 @@ import { MessageFlags, SlashCommandBuilder } from 'discord.js';
 import { Constants } from '../../constants.js';
 import { replyEphemeral } from '../../common/ephemeral.js';
 import { wipeDb } from '../../common/db.js';
+import { EXIT_CODES } from './shutdown.js';
 
 
 registerSlashCommand(
@@ -27,6 +28,6 @@ registerSlashCommand(
         await wipeDb();
         await interaction.reply("db wiped\nrestarting");
         await shutdown();
-        process.exit(0);           
+        process.exit(EXIT_CODES.rebuild);           
     }
 );

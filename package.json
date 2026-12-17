@@ -8,6 +8,7 @@
   "scripts": {
     "build": "tsc --noEmit && npx esbuild src/index.ts --bundle --platform=node --outfile=out/index.cjs",
     "start": "npm run build && node --env-file=.env out/index.cjs --startup=full",
+    "sleep": "npm run build && node --env-file=.env out/index.cjs --startup=hibernate",
     "quickstart": "node --env-file=.env out/index.cjs",
     "debug": "node --env-file=.env src/index.ts",
     "tests": "vitest"

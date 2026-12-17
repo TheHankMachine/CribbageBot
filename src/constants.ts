@@ -12,7 +12,7 @@ function debugToday() {
 
 export namespace Constants {
 
-    export const today: () => string = process.env.ADMIN_EVERYONE ? date : debugToday;
+    export const today: () => string = date;
 
     export const CURRENCY_NAME = '🐒';
 
