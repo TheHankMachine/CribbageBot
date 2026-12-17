@@ -3,13 +3,13 @@ import { MessageFlags, SlashCommandBuilder } from 'discord.js';
 import { Constants } from '../../constants.js';
 import { replyEphemeral } from '../../common/ephemeral.js';
 
-
-const EXIT_CODES: Record<string, number> = {
+export const EXIT_CODES: Record<string, number> = {
     restart: 0,
     terminate: 0x48,  // HALT in hexidecimal
     rebuild:   0x4d,  // MAKE in hexicdecimal
     gitpull:   0x50,  // PULL in hexicdecimal
-}
+    hibernate: 0x53,  // HIBERNATE in hexicdecimal
+} as const;
 
 
 registerSlashCommand(
@@ -22,7 +22,8 @@ registerSlashCommand(
                 { name: 'restart',      value: 'restart' },
                 { name: 'terminate',    value: 'terminate' },
                 { name: 'rebuild',      value: "rebuild" },
-                { name: 'pull changes', value: "gitpull" }
+                { name: 'pull changes', value: "gitpull" },
+                { name: 'hibernate',    value: "hibernate" }
             )
         ),
     async (interaction) => {
@@ -37,6 +38,8 @@ registerSlashCommand(
         let response = "shutting down...";
         if (action == "terminate") {
             response = "https://klipy.com/gifs/spy-tf2-30";
+        } else if (action == "hibernate") {
+            response = "zzz...";
         }
 
         await interaction.reply(response);

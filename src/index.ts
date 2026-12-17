@@ -1,23 +1,27 @@
 // import "./commands/ping.js";
-
 // import "./commands/shop.js"
+
+import { getCommandLineOptions } from "./startup.js";
 
 
 import "./commands/admin/shutdown.js"
-import "./commands/admin/bestow.js"
 import "./commands/admin/wipe-db.js"
 
-import "./commands/nick.js"
-import "./commands/charity.js"
+const options = getCommandLineOptions();
+if (options["startup"] !== "hibernate") {
+    require("./commands/admin/bestow.js");
 
-import "./commands/ephemeral/balance.js"
-import "./commands/ephemeral/deck.js"
+    require("./commands/nick.js")
+    require("./commands/charity.js")
 
-import "./commands/cribbage.js"
+    require("./commands/ephemeral/balance.js")
+    require("./commands/ephemeral/deck.js")
 
-import "./commands/trade.js"
-import "./commands/arcana.js"
+    require("./commands/cribbage.js")
 
+    require("./commands/trade.js")
+    require("./commands/arcana.js")
+}
 
 import { start } from "./bot.js"
 start();
