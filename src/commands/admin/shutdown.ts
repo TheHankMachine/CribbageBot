@@ -40,6 +40,8 @@ registerSlashCommand(
             response = "https://klipy.com/gifs/spy-tf2-30";
         } else if (action == "hibernate") {
             response = "zzz...";
+        } else if (action == "gitpull"){
+            response = "pulling changes...";
         }
 
         await interaction.reply(response);
