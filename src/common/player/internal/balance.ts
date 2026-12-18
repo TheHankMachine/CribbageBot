@@ -11,7 +11,7 @@ export async function giveMoney(user: User, amount: bigint | number): Promise<bi
     if (typeof amount === "number") amount = BigInt(amount);
     let balance = await getBalance(user);
     balance += amount;
-    setUserData<bigint>(user.id, "balance", balance);
+    await setUserData<bigint>(user.id, "balance", balance);
     return amount;
 }
 
@@ -24,6 +24,6 @@ export async function tryPurchase(user: User, cost: bigint | number): Promise<bo
     let balance = await getBalance(user);
     if (balance < cost) return false;
     balance -= cost;
-    setUserData<bigint>(user.id, "balance", balance);
+    await setUserData<bigint>(user.id, "balance", balance);
     return true;
 }

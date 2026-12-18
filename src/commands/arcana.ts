@@ -103,7 +103,7 @@ registerOnAddReactionHandler("arcana-tarot-confirm", async (user, reaction) => {
         Card.Display.getLargeHandDisplay(hand)
     );
 
-    setUserData<ArcanaCommandData>(user.id, "arcana", {
+    await setUserData<ArcanaCommandData>(user.id, "arcana", {
         tarots: tarots,
         hand: hand,
         handMessageId: message.id,
@@ -152,7 +152,7 @@ registerOnAddReactionHandler("arcana-tarot", async (user, reaction) => {
     );
 
     data.tarotSelectedIndex = i;
-    setUserData<ArcanaCommandData>(user.id, "arcana", data);
+    await setUserData<ArcanaCommandData>(user.id, "arcana", data);
 });
 
 
@@ -183,7 +183,7 @@ registerOnAddReactionHandler("arcana-hand", async (user, reaction) => {
     }
     data.handSelectedIndices.push(i);
 
-    setUserData<ArcanaCommandData>(user.id, "arcana", data);
+    await setUserData<ArcanaCommandData>(user.id, "arcana", data);
 
     if (data.handSelectedIndices.length == Arcana.getNSelect(tarot)) {
         clearMessage(user, "arcana-hand", reaction.message as Message, false);
@@ -215,5 +215,5 @@ registerOnRemoveReactionHandler("arcana-hand", async (user, reaction) => {
 
     data.handSelectedIndices.splice(j, 1);
 
-    setUserData<ArcanaCommandData>(user.id, "arcana", data);
+    await setUserData<ArcanaCommandData>(user.id, "arcana", data);
 });

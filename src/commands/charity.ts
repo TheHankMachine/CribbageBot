@@ -26,8 +26,6 @@ registerSlashCommand(
             return;
         }
 
-        // if (member.user.id == interaction.user.id)
-
         if (amount <= 0) {
             await replyEphemeral(interaction, "you may not do this");
             return;
@@ -38,13 +36,13 @@ registerSlashCommand(
             return;
         }
 
+        if (target.user.id === interaction.user.id) {
+            await replyEphemeral(interaction, `oh noes! your ${Constants.CURRENCY_NAME} was lost in the transaction`);
+            return;
+        }
+
         await Player.giveMoney(target.user, amount);
         await interaction.reply(`${getNick(interaction.user)} give ${amount} ${Constants.CURRENCY_NAME} to ${getNick(target.user)}`);
 
     }
 );
-
-registerOnAddReactionHandler("misc", (user: User, reaction: MessageReaction) => {
-    // (reaction.message.channel as TextChannel).send("hi");
-    console.log(reaction.emoji, reaction.emoji.name);
-});

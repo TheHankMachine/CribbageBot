@@ -56,7 +56,7 @@ registerSlashCommand(
 
         // store for the target so we can access from reaction response
         // otherwise we do not know the initiator
-        setUserData<TradeRequest>(target.user.id, "trade-request", request);
+        await setUserData<TradeRequest>(target.user.id, "trade-request", request);
 
         sendReactionMessage(
             target.user,
@@ -109,8 +109,8 @@ registerOnAddReactionHandler("trade-request", async (user: User, reaction: Messa
             tradeData.confirmations[u.id] = false;
         };
 
-        setUserData<TradeData>(user.id, "trade", tradeData);
-        setUserData<TradeData>(initiator.id, "trade", tradeData);
+        await setUserData<TradeData>(user.id, "trade", tradeData);
+        await setUserData<TradeData>(initiator.id, "trade", tradeData);
 
         const display = getTradeDisplay(tradeData);
 
@@ -146,8 +146,8 @@ registerOnAddReactionHandler("trade", async (user: User, reaction: MessageReacti
     
     if (ReactionButton.isConfirmation(reaction)) {
         tradeData.confirmations[user.id] = true;
-        setUserData<TradeData>(tradeData.request.initiatorId, "trade", tradeData);
-        setUserData<TradeData>(tradeData.request.targetId, "trade", tradeData);
+        await setUserData<TradeData>(tradeData.request.initiatorId, "trade", tradeData);
+        await setUserData<TradeData>(tradeData.request.targetId, "trade", tradeData);
         
         const confirmations = Object.values(tradeData.confirmations);
         if (confirmations.every(confirmed => confirmed)) {
@@ -191,11 +191,10 @@ registerOnAddReactionHandler("trade", async (user: User, reaction: MessageReacti
     let direction = ReactionButton.getDirection(reaction);
     if (!direction) return;
 
-    // TODO: remove any
     getAndMove(deck, tradeData.positions[user.id], direction.toLowerCase() as Direction);
 
-    setUserData<TradeData>(tradeData.request.initiatorId, "trade", tradeData);
-    setUserData<TradeData>(tradeData.request.targetId, "trade", tradeData);
+    await setUserData<TradeData>(tradeData.request.initiatorId, "trade", tradeData);
+    await setUserData<TradeData>(tradeData.request.targetId, "trade", tradeData);
 
     await editImpersonatedMessage(
         reaction.message as Message<true>,
@@ -244,8 +243,8 @@ registerOnRemoveReactionHandler("trade", async (user, reaction) => {
         if (!tradeData.request) return;
 
         tradeData.confirmations[user.id] = false;
-        setUserData<TradeData>(tradeData.request.initiatorId, "trade", tradeData);
-        setUserData<TradeData>(tradeData.request.targetId, "trade", tradeData);
+        await setUserData<TradeData>(tradeData.request.initiatorId, "trade", tradeData);
+        await setUserData<TradeData>(tradeData.request.targetId, "trade", tradeData);
         return;
     }
 });
