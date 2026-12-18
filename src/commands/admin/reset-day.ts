@@ -25,5 +25,7 @@ registerSlashCommand(
         }
 
         await setUserData<string>(target.user.id, "date", "");
+
+        interaction.reply(`Gave ${target.toString()} another Cribbage play`);
     }
 );

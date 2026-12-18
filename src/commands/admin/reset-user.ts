@@ -30,5 +30,7 @@ registerSlashCommand(
 
         await setUserData(target.user.id, "balance", 0n);
         await setUserData(target.user.id, "deck", initDeck());
+
+        await replyEphemeral(interaction, `reset ${target.toString()}`);
     }
 );
