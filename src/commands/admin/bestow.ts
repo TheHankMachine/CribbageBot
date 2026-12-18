@@ -2,17 +2,17 @@ import { registerSlashCommand, shutdown } from '../../bot.js';
 import { GuildMember, MessageFlags, SlashCommandBuilder } from 'discord.js';
 import { Constants } from '../../constants.js';
 import { replyEphemeral } from '../../common/ephemeral.js';
+import { setUserData, wipeDb } from '../../common/db.js';
+import { EXIT_CODES } from './shutdown.js';
 import { Player } from '../../common/player/player.js';
+import { initDeck } from '../../common/player/internal/deck.js';
+
 
 registerSlashCommand(
-    new SlashCommandBuilder().setName("bestow")
-        .setDescription(`bestows ${Constants.CURRENCY_NAME} to the target`)
+    new SlashCommandBuilder().setName("i-would-like-to-reset-this-user")
+        .setDescription("resets a user (just balance and deck)")
         .addMentionableOption(option => option.setName('target')
-            .setDescription(`the user you want to trade with`)
-            .setRequired(true)
-        )
-        .addIntegerOption(option => option.setName("amount")
-            .setDescription(`amount of ${Constants.CURRENCY_NAME} to give to the target`)
+            .setDescription(`the user you want to reset`)
             .setRequired(true)
         ),
     async (interaction) => {
@@ -22,19 +22,13 @@ registerSlashCommand(
         }
 
         const target = interaction.options.getMember("target") as GuildMember;
-        const amount = interaction.options.getInteger("amount");
 
-        if (!amount) {
-            await replyEphemeral(interaction, "amount is falsy");
-            return;
-        }
-        
         if (!target) {
             await replyEphemeral(interaction, "target is null");
             return;
         }
 
-        await Player.giveMoney(target, amount);
-        await replyEphemeral(interaction, `gave ${target.toString()} ${amount} ${Constants.CURRENCY_NAME}`)
+        await setUserData(interaction.user.id, "balance", 0n);
+        await setUserData(interaction.user.id, "deck", initDeck());
     }
 );

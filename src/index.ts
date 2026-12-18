@@ -5,6 +5,7 @@ import { getCommandLineOptions } from "./startup.js";
 
 
 import "./commands/admin/shutdown.js"
+import "./commands/admin/reset-user.js";
 import "./commands/admin/wipe-db.js"
 import "./commands/admin/bestow.js";
 import "./commands/admin/peek.js";

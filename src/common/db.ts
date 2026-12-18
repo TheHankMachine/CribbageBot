@@ -14,7 +14,7 @@ function bigIntReplacer(key: string, value: any): any {
 
 
 function bigIntReviver(key: string, value: any): any {
-    if (typeof value === 'string' && /^\d+n$/.test(value)) return BigInt(value.slice(0, -1));
+    if (typeof value === 'string' && /^-?\d+n$/.test(value)) return BigInt(value.slice(0, -1));
     return value;
 }
 
